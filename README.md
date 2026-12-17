@@ -6,9 +6,23 @@ Neovim ≥ 0.11, git, a Nerd Font, and a C compiler for treesitter parsers.
 ## Install
 
 ```sh
-git clone <this repo> ~/.config/nvim
+mv ~/.config/nvim ~/.config/nvim.old 2>/dev/null   # keep any existing config
+git clone https://github.com/huseyngaflanov/nvim-config.git ~/.config/nvim
 nvim   # lazy.nvim installs plugins, Mason installs language servers
 ```
+
+### On Omarchy
+
+Omarchy's theme switcher replaces `lua/plugins/theme.lua` with a symlink to the
+current system theme. Tell git to ignore that local change:
+
+```sh
+git -C ~/.config/nvim update-index --skip-worktree lua/plugins/theme.lua
+omarchy-theme-set "$(omarchy-theme-current)"   # or pick a theme from the menu
+```
+
+`lua/plugins/omarchy.lua` detects Omarchy and enables its themes and live
+reloading automatically.
 
 ## Layout
 
