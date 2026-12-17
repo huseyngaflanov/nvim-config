@@ -40,6 +40,12 @@ local function ancestor_process_named(name)
 end
 
 function M.setup()
+  -- Linux only: on macOS Neovim's built-in pbcopy/pbpaste provider already
+  -- reaches the system clipboard, including inside tmux.
+  if vim.fn.has("linux") == 0 then
+    return
+  end
+
   local in_tmux = vim.env.TMUX ~= nil
   local in_ssh = vim.env.SSH_TTY ~= nil or vim.env.SSH_CONNECTION ~= nil
   local in_herdr = vim.env.HERDR_PANE_ID ~= nil or ancestor_process_named("herdr")
@@ -106,10 +112,18 @@ function M.setup()
       local cmd
       -- tmux's buffer is shared between Neovim instances on the server. Over
       -- SSH, prefer it to the remote machine's unrelated graphical clipboard.
-      if has_tmux and register == "+" and (in_ssh or not has_wayland)
-        and vim.g.omarchy_remote_clipboard_osc52 ~= false then
-        local buffers = vim.fn.systemlist({ "tmux", "display-message", "-p",
-          "#{buffer_name}\n#{@omarchy-nvim-cleared-buffer}" })
+      if
+        has_tmux
+        and register == "+"
+        and (in_ssh or not has_wayland)
+        and vim.g.omarchy_remote_clipboard_osc52 ~= false
+      then
+        local buffers = vim.fn.systemlist({
+          "tmux",
+          "display-message",
+          "-p",
+          "#{buffer_name}\n#{@omarchy-nvim-cleared-buffer}",
+        })
         if vim.v.shell_error ~= 0 then
           return vim.deepcopy(last_copy[register] or { {}, "v" })
         end

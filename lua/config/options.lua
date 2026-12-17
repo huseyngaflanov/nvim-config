@@ -1,54 +1,31 @@
--- Options are automatically loaded before lazy.nvim startup.
+-- Loaded before lazy.nvim starts. Only settings that differ from LazyVim's
+-- defaults live here: https://www.lazyvim.org/configuration/general
 require("config.remote_clipboard").setup()
+require("config.transparency").setup()
 
 local opt = vim.opt
 
--- Show each line's actual position in the file.
-opt.number = true
+-- Absolute line numbers only.
 opt.relativenumber = false
-opt.signcolumn = "yes"
-opt.cursorline = true
 
--- Three-space indentation. Filetype rules and .editorconfig can override this
+-- Three-space indentation. Filetype rules and .editorconfig override this
 -- where a language or repository requires a different style (e.g. Makefiles).
-opt.expandtab = true
 opt.tabstop = 3
 opt.softtabstop = 3
 opt.shiftwidth = 3
-opt.shiftround = true
-opt.autoindent = true
-opt.smartindent = true
 
--- Keep context visible and split windows in predictable directions.
+-- More context above and below the cursor.
 opt.scrolloff = 8
-opt.sidescrolloff = 8
-opt.wrap = false
-opt.splitbelow = true
-opt.splitright = true
-opt.splitkeep = "screen"
 
--- Case-insensitive searches become case-sensitive when you type capitals.
-opt.ignorecase = true
-opt.smartcase = true
-opt.incsearch = true
-opt.hlsearch = true
+-- Preview :substitute matches off-screen in a split.
 opt.inccommand = "split"
 
--- Expose tabs and trailing spaces without marking every ordinary space.
-opt.list = true
+-- Show tabs and trailing spaces without marking every ordinary space.
 opt.listchars = { tab = "» ", trail = "·", nbsp = "␣", extends = "›", precedes = "‹" }
 
--- Keep undo history across restarts and notice changes from other tools.
-opt.undofile = true
-opt.undolevels = 10000
-opt.swapfile = true
-opt.autoread = true
-opt.confirm = true
-opt.updatetime = 200
-opt.timeoutlen = 400
-opt.mouse = "a"
-opt.termguicolors = true
-
 -- Keep formatting explicit so formatters do not silently replace indentation.
--- LazyVim: <leader>cf formats; <leader>uf toggles automatic formatting.
+-- <leader>cf formats; <leader>uf toggles format-on-save.
 vim.g.autoformat = false
+
+-- Python LSP used by the lang.python extra (default: pyright).
+vim.g.lazyvim_python_lsp = "basedpyright"
