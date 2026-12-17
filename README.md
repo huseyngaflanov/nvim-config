@@ -18,8 +18,9 @@ current system theme. Tell git to ignore that local change:
 
 ```sh
 git -C ~/.config/nvim update-index --skip-worktree lua/plugins/theme.lua
-omarchy-theme-set "$(omarchy-theme-current)"   # or pick a theme from the menu
 ```
+
+Then re-select your theme once from the Omarchy menu so the symlink is created.
 
 `lua/plugins/omarchy.lua` detects Omarchy and enables its themes and live
 reloading automatically.
