@@ -59,7 +59,7 @@ reloading automatically.
 
 | Keys | Mode | Action |
 | --- | --- | --- |
-| `jk` | insert | Back to normal mode |
+| `jk` / `kj` | insert | Back to normal mode |
 | `<leader>e` | normal | Toggle file tree |
 | `<leader>E` | normal | Reveal current file in tree |
 | `h` / `l` | file tree | Collapse / open |
