@@ -40,6 +40,7 @@ reloading automatically.
 | `lua/plugins/ui.lua` | Status line, notifications, scrolling |
 | `lua/plugins/coding.lua` | Completion (blink.cmp), tag auto-close |
 | `lua/plugins/editor.lua` | File tree (neo-tree) |
+| `lua/plugins/cursor-trail.lua` | Animated cursor trail and its presets |
 | `lua/plugins/lsp.lua` | Language servers not covered by an extra |
 | `lua/plugins/omarchy.lua` | Omarchy theme switching; inert elsewhere |
 | `lazyvim.json` | Enabled LazyVim extras (manage with `:LazyExtras`) |
@@ -54,6 +55,16 @@ reloading automatically.
   `vim.g.transparent = false` in `options.lua`.
 - **Languages** via LazyVim extras: Python (basedpyright + ruff), TypeScript
   (vtsls), JSON, YAML, C/C++ (clangd); plus bash, HTML and CSS servers.
+
+## Cursor trail
+
+A smear follows the cursor as it moves ([smear-cursor.nvim](https://github.com/sphamba/smear-cursor.nvim)).
+
+- `:CursorTrail <name>` tries a preset live (Tab completes); `:CursorTrail` alone cycles.
+- `:SmearCursorToggle` turns it on and off.
+- Make a preset permanent by changing `default` at the top of `lua/plugins/cursor-trail.lua`.
+- Presets: `comet` (default), `subtle`, `long`, `bouncy`, `sparkle`, `fire`, `glide`. Add your own to the `presets` table.
+- If the trail shows boxes or gaps, set `legacy_symbols = false` in the same file.
 
 ## Keymaps added
 
